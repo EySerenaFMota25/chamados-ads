@@ -2,30 +2,59 @@
 ## API de Chamado 
 Estudante: Eyshila Serena Ferreira Mota  
 ## Objetivo:  
-Desenvolver uma API Rest em Python da disciplina  "Programação para Web" do curso de Análise e Desenvolvimento de Sistemas (ADS) da Universidade Federal do Cariri (UFCA). Utilizei o framework Flask e o gerencioador de pacotes e ambiente "uv", disponibilizando uma rota inicial para verificação de funcionamento do serviço.  
-## Como instalar as dependências?
-Certificar-se de ter o `uv` instalado.  
-Caso não tenha, você deve instalar com o `pip install uv`.  
-Na raiz do projeto, execute o comando a seguir para criar o ambiente virtual e instalar as dependências nas versões exatas registradas no arquivo `uv.lock`:  
-```bash  
-uv sync --locked  
-```  
-## Como executar a app?  
-Iniciar o servidor Flask localmente ou no GitHub Codespaces, execute:  
-```bash  
-uv run flask --app app run --host=0.0.0.0 --port=5000  
-```  
-## Como acessar a rota inicial? Qual a resposta espera?  
-Com a aplicação em execução, faça uma requisição `GET` para a rota raiz ('http://localhost:5000/') pelo navegador ou pelo terminal:  
-```bash  
-curl -i http://localhost:5000/  
-```  
-**Resposta esperada**  
--> Status HTTP: `200 OK`  
--> Cabeçalho: `Content-Type: application/json`  
--> Corpo (JSON):  
-```json  
-{  
-"mensagem": "API de chamados em funcionamento"  
-}  
+API desenvolvida em Python com Flask para cadastro, listagem e consulta de chamados em memória.  
+## Como executar?
+
+1. Instale as dependências com `uv`:
+```bash
+uv synch
+```
+
+2. Inicie o servidor Flask:
+uv run flask run
+A aplicação ficará disponível em http://127.0.0.1:5000 .
+
+## Endpoints
+Método GET   
+Rota: /   
+Descrição: verifica se a API está ativa   
+Status HTTP: 200  
+
+Método POST  
+Rota: /chamados  
+Descrição: cadastra um novo chamado em memória  
+Status HTTP: 201  
+
+Método GET  
+Rota: /chamados  
+Descrição: lista todos os chamados cadastrados  
+Status HTTP: 200  
+
+Método GET  
+Rota: /chamados/:id  
+Descrição: consulta um chamado pelo identificador  
+Status HTTP: 200/404  
+
+## Exemplo de cadastro (POST/chamados)
+Requisisção(JSON)  
+
+```json
+{
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media"
+} 
+```
+Resposta: `201 Created`   
+
+```json
+{
+  "id": 1,
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media",
+  "status": "aberto"
+} 
 ```
