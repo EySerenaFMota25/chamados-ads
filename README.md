@@ -36,7 +36,7 @@ Descrição: consulta um chamado pelo identificador
 Status HTTP: 200/404  
 
 ## Exemplo de cadastro (POST/chamados)
-Requisisção(JSON)  
+Requisição(JSON)  
 
 ```json
 {
