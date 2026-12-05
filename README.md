@@ -7,7 +7,7 @@ API desenvolvida em Python com Flask para cadastro, listagem e consulta de chama
 
 1. Instale as dependências com `uv`:
 ```bash
-uv synch
+uv synch --locked
 ```
 
 2. Inicie o servidor Flask:
