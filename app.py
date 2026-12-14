@@ -1,5 +1,4 @@
-from flask import Flask, request, jsonify 
-from flasgger import Swagger
+from flask import Flask
 
 from pathlib import Path 
 from db import init_app, get_db  
@@ -252,3 +251,9 @@ def delete_chamado(chamado_id):
         return {"message": "Chamado não encontrado"}, 404
 
     return "", 204
+
+@app.get("/")
+def inicio():
+    return {
+        "mensagem": "API funcionando"
+    }
